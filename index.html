@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explora una motocicleta en 3D, compara motores y recorre el ciclo de cuatro tiempos.">
+  <title>MotorTools | Motocicletas y motores en 3D</title>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">M</span> MotorTools
+    <nav aria-label="Navegación principal">
+      <a id="catalog-nav" href="#catalogo" aria-current="page">Motocicleta</a>
+      <a id="motor-nav" href="#motor-ns200">Motor en corte</a>
+    </nav>
+  </header>
+  <main>
+    <section id="catalogo" aria-labelledby="catalog-title">
+      <div class="intro">
+        <p class="eyebrow">MECÁNICA DE MOTOCICLETAS</p>
+        <h1 id="catalog-title" tabindex="-1">Explora la moto</h1>
+        <p>Elige un modelo y selecciona un conjunto en el visor o en la lista.</p>
+      </div>
+      <div id="bike-list" aria-label="Configuraciones de motor" role="group"></div>
+      <div class="workspace bike-workspace">
+        <section class="viewer" aria-label="Visor 3D de la motocicleta">
+          <div class="viewer-bar">
+            <div class="viewer-heading"><strong id="bike-title"></strong><span id="bike-subtitle">Vista general</span></div>
+          </div>
+          <div id="bike-scene"></div>
+          <div class="controls" id="bike-views" role="group" aria-label="Vistas de la motocicleta" hidden>
+            <button type="button" data-view="perspective">Perspectiva</button>
+            <button type="button" data-view="profile">Perfil</button>
+            <button type="button" data-view="front">Frente</button>
+          </div>
+          <p class="hint" id="bike-hint">Arrastra para girar · Rueda o pellizca para acercar</p>
+        </section>
+        <aside class="inspector" aria-label="Inspección de la motocicleta">
+          <article class="parts detail-card bike-detail" aria-live="polite">
+            <h3 id="bike-part-name"></h3>
+            <p id="bike-part-description"></p>
+            <p class="connection" id="bike-part-comparison"></p>
+            <p id="bike-source" hidden><a></a></p>
+            <a class="motor-link" id="open-engine" href="#motor">Inspeccionar motor en corte</a>
+          </article>
+          <section class="parts" aria-labelledby="bike-parts-title">
+            <h2 id="bike-parts-title">Conjuntos de la moto</h2>
+            <div class="selection-list" id="bike-parts" role="group" aria-label="Seleccionar conjunto"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+    <section id="motor" aria-labelledby="engine-title" hidden>
+    <div class="intro">
+      <p class="eyebrow">MECÁNICA DE MOTOCICLETAS</p>
+      <h1 id="engine-title" tabindex="-1">Dentro del motor</h1>
+      <p id="engine-description">Explora el mecanismo de un motor de moto y observa cómo se mueve el pistón dentro del cilindro.</p>
+    </div>
+    <div class="workspace">
+      <section class="viewer" aria-label="Visor interactivo del motor">
+        <div class="viewer-bar">
+          <div class="viewer-heading"><strong id="engine-model">Motor monocilíndrico</strong><span>Vista en corte</span></div>
+          <button id="reset" type="button">Restablecer cámara</button>
+        </div>
+        <div id="scene" aria-label="Modelo tridimensional del motor"></div>
+        <div class="controls">
+          <button id="play" type="button" disabled>Reproducir</button>
+          <label>Giro <input id="angle" type="range" min="0" max="720" value="30" disabled><output id="degrees" for="angle">30°</output></label>
+          <label>Despiece <input id="explode" type="range" min="0" max="100" value="0" disabled></label>
+        </div>
+        <div id="cycle" class="cycle" hidden>
+          <p><strong id="stroke"></strong> <span id="stroke-description"></span></p>
+          <p id="cycle-status"></p>
+        </div>
+        <p class="hint" id="hint">Arrastra para girar · Usa la rueda o pellizca para acercar</p>
+      </section>
+      <aside class="inspector" aria-label="Inspección del motor">
+        <article class="parts detail-card" id="part-detail" aria-live="polite">
+          <p class="eyebrow">FUNCIÓN</p>
+          <h3 id="part-name"></h3>
+          <p id="part-description"></p>
+          <p class="connection" id="part-connection"></p>
+        </article>
+        <section class="parts" aria-labelledby="parts-title">
+          <h2 id="parts-title">Piezas del motor</h2>
+          <div id="part-list" role="group" aria-label="Seleccionar pieza"></div>
+        </section>
+      </aside>
+    </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
