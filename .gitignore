@@ -1,2 +1,14 @@
 node_modules/
 dist/
+
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

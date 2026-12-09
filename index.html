@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Explora una motocicleta en 3D, compara motores y recorre el ciclo de cuatro tiempos.">
   <title>MotorTools | Motocicletas y motores en 3D</title>
+  <link rel="stylesheet" href="./src/styles/main.css">
 </head>
 <body>
   <header><span class="mark" aria-hidden="true">M</span> MotorTools
@@ -14,15 +15,23 @@
     </nav>
   </header>
   <main>
-    <section id="catalogo" aria-labelledby="catalog-title">
+    <p id="app-status" role="status">Cargando MotorTools…</p>
+    <noscript><p>Activa JavaScript para usar MotorTools.</p></noscript>
+    <section id="catalogo" aria-labelledby="catalog-title" hidden>
       <div class="intro">
         <p class="eyebrow">MECÁNICA DE MOTOCICLETAS</p>
         <h1 id="catalog-title" tabindex="-1">Explora la moto</h1>
         <p>Elige un modelo y selecciona un conjunto en el visor o en la lista.</p>
       </div>
-      <div id="bike-list" aria-label="Configuraciones de motor" role="group"></div>
+      <div class="catalog-actions">
+        <div id="bike-list" aria-label="Seleccionar motocicleta" role="group"></div>
+        <div class="maintenance-links" id="open-maintenance" role="group" aria-label="Mantenimiento" hidden>
+          <a class="motor-link" href="#cambio-de-aceite">Cambio de aceite <span aria-hidden="true">→</span></a>
+          <a class="motor-link" href="#cuidado-de-la-cadena">Cuidado de la cadena <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
       <div class="workspace bike-workspace">
-        <section class="viewer" aria-label="Visor 3D de la motocicleta">
+        <section class="viewer" id="bike-viewer" aria-label="Visor 3D de la motocicleta">
           <div class="viewer-bar">
             <div class="viewer-heading"><strong id="bike-title"></strong><span id="bike-subtitle">Vista general</span></div>
           </div>
@@ -41,12 +50,89 @@
             <p class="connection" id="bike-part-comparison"></p>
             <p id="bike-source" hidden><a></a></p>
             <a class="motor-link" id="open-engine" href="#motor">Inspeccionar motor en corte</a>
+            <a class="motor-link" id="open-clutch" href="#embrague" hidden>Practicar embrague y cambios</a>
           </article>
           <section class="parts" aria-labelledby="bike-parts-title">
             <h2 id="bike-parts-title">Conjuntos de la moto</h2>
             <div class="selection-list" id="bike-parts" role="group" aria-label="Seleccionar conjunto"></div>
           </section>
         </aside>
+      </div>
+    </section>
+    <section id="maintenance-guide" aria-labelledby="maintenance-guide-title" hidden>
+      <div class="guide-header">
+        <a class="guide-back" href="#catalogo">← Volver a la motocicleta</a>
+        <p class="eyebrow">MANTENIMIENTO</p>
+        <h1 id="maintenance-guide-title" tabindex="-1">Cambio de aceite</h1>
+        <p class="guide-model">Pulsar NS200 FI + ABS · Colombia</p>
+      </div>
+      <div class="guide-layout">
+        <div class="guide-visual">
+          <div id="maintenance-visual"></div>
+          <figure class="maintenance-diagram" data-guide="cambio-de-aceite" hidden>
+            <div class="oil-window" aria-hidden="true"><span></span></div>
+            <figcaption>
+              <strong>Cómo leer la mirilla</strong>
+              <p>La superficie del aceite debe quedar entre las marcas inferior y superior.</p>
+            </figcaption>
+          </figure>
+          <figure class="maintenance-diagram chain-diagram" data-guide="cuidado-de-la-cadena" hidden>
+            <div class="chain-art" aria-hidden="true">
+              <span class="chain-art-upper"></span><span class="chain-art-lower"></span>
+              <span class="chain-art-travel">↕</span>
+            </div>
+            <figcaption>
+              <strong>25–35 mm de recorrido vertical</strong>
+              <p>Mide la diferencia entre las dos posiciones del mismo eslabón, a mitad del tramo inferior.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <article class="parts guide-card" aria-labelledby="maintenance-step-title">
+          <div class="maintenance-step" aria-live="polite">
+            <p class="eyebrow" id="maintenance-progress"></p>
+            <div class="maintenance-progress-track" aria-hidden="true"><span id="maintenance-progress-fill"></span></div>
+            <h2 id="maintenance-step-title"></h2>
+            <p id="maintenance-step-description"></p>
+          </div>
+          <section class="maintenance-tools" id="maintenance-tools" aria-labelledby="maintenance-tools-title">
+            <h3 id="maintenance-tools-title">Ten a mano</h3>
+            <ul data-guide="cambio-de-aceite">
+              <li>Aceite compatible y embudo</li>
+              <li>Bandeja, guantes y trapo</li>
+              <li>Llave, torquímetro y sello especificado</li>
+            </ul>
+            <ul data-guide="cuidado-de-la-cadena" hidden>
+              <li>Limpiador y lubricante compatibles con cadenas O-ring</li>
+              <li>Trapo suave, guantes y regla milimetrada</li>
+            </ul>
+          </section>
+          <p class="maintenance-zone" id="maintenance-zone" hidden></p>
+          <div class="maintenance-navigation">
+            <button type="button" id="maintenance-previous">Anterior</button>
+            <button type="button" id="maintenance-next">Siguiente <span aria-hidden="true">→</span></button>
+            <a class="motor-link" id="maintenance-finish" href="#catalogo" hidden>Volver a la moto</a>
+          </div>
+        </article>
+        <details class="parts maintenance-service" data-guide="cambio-de-aceite">
+          <summary>Datos de servicio</summary>
+          <dl class="maintenance-specs">
+            <div><dt>Aceite</dt><dd>SAE 20W-50 API SN / JASO MA2 o 10W-50 sintético</dd></div>
+            <div><dt>Capacidad de cambio</dt><dd>1,2 L</dd></div>
+            <div><dt>Intervalo regular</dt><dd>5.000 km. Consulta también la tabla de revisiones.</dd></div>
+          </dl>
+          <p>Verifica que el manual corresponda a tu versión. Confirma el sello y el par de apriete antes de abrir el drenaje.</p>
+          <a class="guide-back" href="https://grupouma.com/colombia/wp-content/uploads/sites/2/2025/03/MU-Pulsar-200-NS-FI-ABS-2026.pdf" target="_blank" rel="noopener">Manual de Grupo UMA · págs. 38–39 (PDF)</a>
+        </details>
+        <details class="parts maintenance-service" data-guide="cuidado-de-la-cadena" hidden>
+          <summary>Datos de servicio</summary>
+          <dl class="maintenance-specs">
+            <div><dt>Holgura</dt><dd>25–35 mm para la versión documentada por Grupo UMA Colombia.</dd></div>
+            <div><dt>Cadena</dt><dd>O-ring. Usa productos compatibles con sus sellos.</dd></div>
+            <div><dt>Lubricación en entornos húmedos o polvorientos</dt><dd>Como mínimo cada 500 km, según el manual.</dd></div>
+          </dl>
+          <p><a class="guide-back" href="https://grupouma.com/colombia/wp-content/uploads/sites/2/2025/03/MU-Pulsar-200-NS-FI-ABS-2026.pdf#page=38" target="_blank" rel="noopener">Manual de Grupo UMA · pág. 38 (PDF)</a></p>
+          <a class="guide-back" href="https://www.didchain.com/blogs/news/d-i-d-chain-maintenance" target="_blank" rel="noopener">Guía de limpieza de cadenas selladas · D.I.D.</a>
+        </details>
       </div>
     </section>
     <section id="motor" aria-labelledby="engine-title" hidden>
@@ -87,7 +173,135 @@
       </aside>
     </div>
     </section>
+    <section id="clutch" aria-labelledby="clutch-title" hidden>
+      <div class="guide-header">
+        <a class="guide-back" href="#catalogo">← Volver a la motocicleta</a>
+        <p class="eyebrow">PULSAR NS200</p>
+        <h1 id="clutch-title" tabindex="-1">Embrague y caja de cambios</h1>
+      </div>
+      <div class="guide-layout clutch-layout">
+        <section class="viewer clutch-viewer" aria-label="Transmisión de la motocicleta">
+          <div class="controls" role="group" aria-label="Representación de la transmisión">
+            <button type="button" id="gearbox-show-diagram" aria-pressed="true">Esquema</button>
+            <button type="button" id="gearbox-show-3d" aria-pressed="false" hidden>Corte 3D · 1.ª y 2.ª</button>
+          </div>
+          <div id="gearbox-diagram">
+            <ol class="gearbox-flow" aria-label="Recorrido de la fuerza">
+              <li>Motor</li><li>Embrague</li><li>Caja</li><li>Cadena</li><li>Rueda</li>
+            </ol>
+            <div class="gearbox-pairs">
+              <div class="gearbox-shaft-labels"><span>Eje de entrada</span><span>Eje de salida</span></div>
+              <div class="gearbox-pair-list" id="gearbox-pairs" role="group" aria-label="Pares de engranajes"></div>
+            </div>
+            <p id="gearbox-flow-status" class="gearbox-flow-status" aria-live="polite"></p>
+          </div>
+          <div id="gearbox-cutaway" hidden>
+          <div class="viewer-bar"><strong>Del motor a la caja</strong></div>
+          <div id="clutch-scene"></div>
+          <ul class="clutch-legend">
+            <li><span class="clutch-input-color"></span>Campana y discos de fricción</li>
+            <li><span class="clutch-output-color"></span>Discos de acero y eje de entrada</li>
+            <li><span class="gearbox-selector-color"></span>Tambor, horquilla y collarín</li>
+          </ul>
+          <div class="controls" role="group" aria-label="Encuadre del mecanismo" id="clutch-views" hidden>
+            <button type="button" data-clutch-view="clutch">Ver embrague</button>
+            <button type="button" data-clutch-view="gearbox">Ver caja</button>
+          </div>
+          </div>
+        </section>
+        <article class="parts guide-card clutch-panel" aria-labelledby="clutch-practice">
+          <h2 id="clutch-practice">Mandos de la moto</h2>
+          <div class="gearbox-modes" role="group" aria-label="Modo del simulador">
+            <button type="button" id="gearbox-practice" aria-pressed="true">Practicar</button>
+            <button type="button" id="gearbox-explore" aria-pressed="false">Explorar marchas</button>
+          </div>
+          <div id="gearbox-explore-panel" hidden>
+            <p>Elige una marcha para comparar el giro de los ejes a la misma velocidad de rueda.</p>
+            <div class="gearbox-choices" id="gearbox-choices" role="group" aria-label="Seleccionar marcha"></div>
+            <p class="gearbox-comparison" id="gearbox-comparison" aria-live="polite"></p>
+          </div>
+          <div id="gearbox-practice-panel">
+          <div class="gearbox-dashboard">
+            <span>Marcha</span>
+            <output id="gearbox-gear" aria-label="Marcha seleccionada" tabindex="-1">1.ª</output>
+          </div>
+          <p>Para arrancar, da un poco de acelerador y suelta la manigueta despacio. Los mandos conservan su posición al soltar el puntero.</p>
+          <div class="handlebar-controls">
+          <div class="clutch-control control-card">
+            <label for="clutch-lever">Manigueta de embrague</label>
+            <output for="clutch-lever" id="clutch-lever-value">100 %</output>
+            <svg class="control-drawing" id="clutch-lever-drawing" viewBox="0 0 200 116" aria-hidden="true">
+              <path class="control-centerline" d="M16 32H185M16 65H185M16 98H185"/>
+              <path class="control-metal" d="M16 82h170"/>
+              <rect class="control-grip" x="65" y="73" width="115" height="18" rx="8"/>
+              <path class="control-texture" d="M80 77v10m15-10v10m15-10v10m15-10v10m15-10v10m15-10v10"/>
+              <rect class="control-housing" x="32" y="58" width="33" height="37" rx="6"/>
+              <path id="clutch-lever-arm" class="control-accent" d="M49 63q24-25 115-27"/>
+              <circle class="control-pin" cx="49" cy="63" r="5"/>
+            </svg>
+            <span class="control-hint" id="clutch-lever-hint">Arrastra la manigueta hacia el puño para apretarla.</span>
+            <input id="clutch-lever" type="range" min="0" max="100" value="100" aria-describedby="clutch-lever-hint clutch-lever-scale">
+            <div id="clutch-lever-scale" class="clutch-scale"><span>Suelta</span><span>Apretada</span></div>
+          </div>
+          <div class="clutch-control control-card">
+            <label for="clutch-throttle">Acelerador</label>
+            <output for="clutch-throttle" id="clutch-throttle-value">0 %</output>
+            <svg class="control-drawing" id="clutch-throttle-drawing" viewBox="0 0 200 116" aria-hidden="true">
+              <path class="control-centerline" d="M16 32H185M16 65H185M16 98H185"/>
+              <rect class="control-housing" x="26" y="40" width="35" height="48" rx="8"/>
+              <path class="control-grip" d="M60 38h83v52H60z"/>
+              <path class="control-texture" d="M72 43v42m13-42v42m13-42v42m13-42v42m13-42v42"/>
+              <circle class="control-grip" cx="143" cy="64" r="27"/>
+              <circle class="control-ring" cx="143" cy="64" r="20"/>
+              <path id="clutch-throttle-mark" class="control-accent" d="M143 50v8"/>
+              <circle class="control-pin" cx="143" cy="64" r="4"/>
+            </svg>
+            <span class="control-hint" id="clutch-throttle-hint">Arrastra el puño hacia arriba para acelerar.</span>
+            <input id="clutch-throttle" type="range" min="0" max="100" value="0" aria-describedby="clutch-throttle-hint">
+          </div>
+          </div>
+          <div class="control-card pedal-card" role="group" aria-labelledby="gearbox-pedal-title">
+            <strong id="gearbox-pedal-title">Pedal de cambios</strong>
+            <svg class="control-drawing" id="gearbox-pedal-drawing" viewBox="0 0 200 116" aria-hidden="true">
+              <path class="control-centerline" d="M16 32H185M16 65H185M16 98H185"/>
+              <path class="control-housing" d="M144 46h29v33h-29z"/>
+              <g id="gearbox-pedal-arm">
+                <path class="control-metal" d="M151 63l-48 14-48-7"/>
+                <path class="control-accent" d="M40 70h23"/>
+              </g>
+              <circle class="control-pin" cx="151" cy="63" r="6"/>
+              <path class="control-arrows" d="M45 50V33m-7 7 7-7 7 7M45 86v17m-7-7 7 7 7-7"/>
+            </svg>
+            <p class="control-hint">Arrastra la punta del pedal arriba o abajo.</p>
+            <div class="gearbox-controls">
+              <button type="button" id="gearbox-shift">↑ Subir marcha</button>
+              <button type="button" id="gearbox-down">↓ Bajar marcha</button>
+              <button type="button" id="gearbox-neutral">Buscar neutro</button>
+            </div>
+          </div>
+          <p id="gearbox-feedback" role="status">La práctica comienza con primera seleccionada.</p>
+          <div class="clutch-state" aria-live="polite">
+            <strong id="clutch-state-title"></strong>
+            <p id="clutch-state-description"></p>
+          </div>
+          <label class="clutch-wheel-label" for="clutch-wheel">Giro de la rueda trasera</label>
+          <meter id="clutch-wheel" min="0" max="1" value="0"></meter>
+          <div class="clutch-actions">
+            <button type="button" id="clutch-reset">Reiniciar práctica</button>
+          </div>
+          </div>
+        </article>
+        <p class="clutch-note">La geometría de la caja, las relaciones y los recorridos se simplifican para mostrar el mecanismo. <a class="guide-back" href="https://global.honda/en/technical-review/PDF/025-1/Vol.25-1e.pdf" target="_blank" rel="noopener">Referencia técnica sobre el selector (PDF)</a></p>
+      </div>
+    </section>
   </main>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module">
+    import('./src/main.js').catch((error) => {
+      console.error(error);
+      const status = document.querySelector('#app-status');
+      status.hidden = false;
+      status.textContent = 'No se pudo iniciar MotorTools. Si abriste el proyecto desde VS Code, ejecuta npm run dev y abre la dirección que muestra Vite.';
+    });
+  </script>
 </body>
 </html>

@@ -1,1 +1,1 @@
-{"name":"motortools","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},"dependencies":{"three":"https://registry.npmjs.org/three/-/three-0.139.2.tgz"},"devDependencies":{"vite":"6.4.5"}}
+{"name":"motortools","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build --base ./"},"dependencies":{"three":"https://registry.npmjs.org/three/-/three-0.139.2.tgz"},"devDependencies":{"vite":"6.4.5"}}

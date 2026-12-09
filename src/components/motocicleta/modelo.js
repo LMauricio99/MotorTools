@@ -4,7 +4,7 @@ const unitsPerMillimeter = 3.2 / 1363;
 
 export function createBike({ id, count, color }) {
   const groups = Object.fromEntries(
-    ['engine', 'frame', 'suspension', 'wheels', 'body', 'exhaust', 'cooling'].map((key) => [key, new THREE.Group()])
+    ['engine', 'frame', 'suspension', 'wheels', 'body', 'exhaust', 'cooling', 'chain'].map((key) => [key, new THREE.Group()])
   );
   if (id === 'nkd125') {
     createNkd125(groups, color);
@@ -66,6 +66,7 @@ export function createBike({ id, count, color }) {
   tube(frame, [0.73, 2.18, -0.38], [0.73, 2.18, 0.38], 0.042, graphite);
 
   if (isNs200) {
+    createDriveChain(groups.chain, alloy, graphite);
     createNs200Body(body, { paint, graphite, rubber, alloy });
     const radiator = new THREE.Group();
     radiator.position.set(0.71, 1.34, 0);
@@ -112,6 +113,28 @@ export function createBike({ id, count, color }) {
   }
 
   return groups;
+}
+
+function createDriveChain(group, alloy, graphite) {
+  const plane = -0.28;
+  const sprockets = [
+    { x: -1.58, y: 0.72, radius: 0.23, start: Math.PI / 2 },
+    { x: -0.39, y: 0.84, radius: 0.09, start: -Math.PI / 2 }
+  ];
+  const outline = new THREE.CurvePath();
+  const points = [];
+  for (const { x, y, radius, start } of sprockets) {
+    mesh(group, new THREE.CylinderGeometry(radius - 0.014, radius - 0.014, 0.032, 32),
+      graphite, [x, y, plane]).rotation.x = Math.PI / 2;
+    for (let i = 0; i <= 16; i++) {
+      const angle = start + Math.PI * i / 16;
+      points.push(new THREE.Vector3(x + radius * Math.cos(angle), y + radius * Math.sin(angle), plane));
+    }
+  }
+  for (let i = 0; i < points.length; i++) {
+    outline.add(new THREE.LineCurve3(points[i], points[(i + 1) % points.length]));
+  }
+  mesh(group, new THREE.TubeGeometry(outline, 100, 0.025, 6, true), alloy);
 }
 
 function createNkd125({ wheels, frame, suspension, engine, body, exhaust }, color) {

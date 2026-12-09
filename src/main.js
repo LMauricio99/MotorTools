@@ -1,32 +1,41 @@
-import './styles/main.css';
 import { cycleDegrees, fourStroke } from './engine/animaciones/ciclo.js';
 import { createViewer } from './components/visor-3d/visor.js';
 import { createPartPicker } from './components/fichas/fichas.js';
 import { initCatalog } from './components/motocicleta/interfaz.js';
+import { maintenanceRoute } from './components/motocicleta/mantenimiento.js';
+import { initClutch } from './components/embrague/interfaz.js';
 
 const catalog = document.querySelector('#catalogo');
 const motor = document.querySelector('#motor');
+const guide = document.querySelector('#maintenance-guide');
+const clutch = document.querySelector('#clutch');
 const catalogNav = document.querySelector('#catalog-nav');
 const motorNav = document.querySelector('#motor-nav');
 
 function syncView(event) {
   const openMotor = location.hash === '#motor' || location.hash === '#motor-ns200';
-  catalog.hidden = openMotor;
+  const openGuide = Boolean(maintenanceRoute());
+  const openClutch = location.hash === '#embrague';
+  catalog.hidden = openMotor || openGuide || openClutch;
   motor.hidden = !openMotor;
+  guide.hidden = !openGuide;
+  clutch.hidden = !openClutch;
   const active = openMotor ? motorNav : catalogNav;
   const inactive = openMotor ? catalogNav : motorNav;
   active.setAttribute('aria-current', 'page');
   inactive.removeAttribute('aria-current');
   if (event) {
-    const heading = (openMotor ? motor : catalog).querySelector('h1');
+    const heading = [motor, guide, clutch, catalog].find((section) => !section.hidden).querySelector('h1');
     heading.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
 }
 
-syncView();
 window.addEventListener('hashchange', syncView);
 initCatalog();
+syncView();
+initClutch(clutch);
+document.querySelector('#app-status').hidden = true;
 
 const scene = document.querySelector('#scene');
 const play = document.querySelector('#play');

@@ -30,6 +30,13 @@ export function createBikeViewer(container, onSelect) {
   const light = new THREE.DirectionalLight(0xffe4cf, 1.45);
   light.position.set(4, 6, 5);
   scene.add(light, new THREE.GridHelper(10, 20, 0x43546b, 0x263548));
+  const guideMarker = new THREE.Mesh(
+    new THREE.SphereGeometry(0.043, 16, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffcc70, depthTest: false, toneMapped: false })
+  );
+  guideMarker.visible = false;
+  guideMarker.renderOrder = 1;
+  scene.add(guideMarker);
 
   let groups = {};
   const draw = () => renderer.render(scene, camera);
@@ -67,6 +74,17 @@ export function createBikeViewer(container, onSelect) {
   });
 
   return {
+    markGuidePoint(point) {
+      guideMarker.visible = Boolean(point);
+      if (point) guideMarker.position.set(...point.position);
+      draw();
+    },
+    focusGuidePoint(point) {
+      camera.position.set(...point.camera);
+      orbit.target.set(...point.position);
+      orbit.update();
+      draw();
+    },
     setView(view) {
       camera.position.set(...views[view]);
       orbit.target.set(0, 1.18, 0);
